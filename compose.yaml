@@ -1,0 +1,105 @@
+name: tartu-transit-livability
+
+x-osrm-image: &osrm-image
+  build:
+    context: .
+    dockerfile: docker/osrm/Dockerfile
+  image: tartu-transit-livability-osrm:local
+
+services:
+  osrm-prepare:
+    <<: *osrm-image
+    environment:
+      OSRM_PBF_URL: ${OSRM_PBF_URL:-https://download.geofabrik.de/europe/estonia-latest.osm.pbf}
+    volumes:
+      - ./.cache:/cache
+    restart: "no"
+
+  osrm-foot:
+    <<: *osrm-image
+    command:
+      - osrm-routed
+      - --algorithm
+      - mld
+      - --max-table-size
+      - "500"
+      - --ip
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - /data/estonia-latest.osrm
+    volumes:
+      - ./.cache/osrm:/data:ro
+    depends_on:
+      osrm-prepare:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:5000/route/v1/foot/26.725,58.380;26.735,58.385?overview=false
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  osrm-bike:
+    <<: *osrm-image
+    command:
+      - osrm-routed
+      - --algorithm
+      - mld
+      - --max-table-size
+      - "500"
+      - --ip
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - /data/estonia-latest.osrm
+    volumes:
+      - ./.cache/osrm-bike:/data:ro
+    depends_on:
+      osrm-prepare:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:5000/route/v1/bike/26.725,58.380;26.735,58.385?overview=false
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tartu-transit-livability:local
+    init: true
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      OSRM_URL: http://osrm-foot:5000
+      OSRM_BIKE_URL: http://osrm-bike:5000
+      PHOTON_URL: ${PHOTON_URL:-https://photon.komoot.io}
+    depends_on:
+      osrm-foot:
+        condition: service_healthy
+      osrm-bike:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://127.0.0.1:3000/").then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    restart: unless-stopped

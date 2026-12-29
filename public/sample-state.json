@@ -1,0 +1,142 @@
+{
+  "candidates": {
+    "candidates": [
+      {
+        "id": "c1",
+        "name": "Kastani 8",
+        "lat": 58.37595,
+        "lon": 26.71136,
+        "address": "Kastani 8, Tartu"
+      },
+      {
+        "id": "c2",
+        "name": "Herne 12",
+        "lat": 58.38488,
+        "lon": 26.71633,
+        "address": "Herne 12, Tartu"
+      },
+      {
+        "id": "c3",
+        "name": "Tigutorn",
+        "lat": 58.37654,
+        "lon": 26.73585,
+        "address": "Väike-Turu tn 5, Tartu"
+      },
+      {
+        "id": "c4",
+        "name": "Aleksandri 44",
+        "lat": 58.3706,
+        "lon": 26.73854,
+        "address": "Aleksandri 44, Tartu"
+      },
+      {
+        "id": "c5",
+        "name": "Puiestee 40",
+        "lat": 58.39158,
+        "lon": 26.72365,
+        "address": "Puiestee 40, Tartu"
+      }
+    ],
+    "activeId": "c2"
+  },
+  "places": [
+    {
+      "id": "p1",
+      "name": "Work",
+      "icon": "work",
+      "lat": 58.38067,
+      "lon": 26.72433,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "out": {
+        "time": "09:00",
+        "mode": "arriveBy"
+      },
+      "back": {
+        "time": "17:30",
+        "mode": "departAt"
+      }
+    },
+    {
+      "id": "p2",
+      "name": "School",
+      "icon": "school",
+      "lat": 58.38538,
+      "lon": 26.72538,
+      "days": [
+        1,
+        3
+      ],
+      "out": {
+        "time": "10:00",
+        "mode": "arriveBy"
+      },
+      "back": {
+        "time": "14:00",
+        "mode": "departAt"
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Gym",
+      "icon": "gym",
+      "lat": 58.37783,
+      "lon": 26.73049,
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "out": {
+        "time": "18:30",
+        "mode": "arriveBy"
+      },
+      "back": {
+        "time": "20:00",
+        "mode": "departAt"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Sport",
+      "icon": "sport",
+      "lat": 58.3891,
+      "lon": 26.69542,
+      "days": [
+        1,
+        3
+      ],
+      "out": {
+        "time": "18:00",
+        "mode": "arriveBy"
+      },
+      "back": {
+        "time": "19:30",
+        "mode": "departAt"
+      }
+    },
+    {
+      "id": "p5",
+      "name": "Theatre",
+      "icon": "culture",
+      "lat": 58.3763,
+      "lon": 26.724,
+      "days": [
+        4
+      ],
+      "out": {
+        "time": "19:00",
+        "mode": "arriveBy"
+      },
+      "back": {
+        "time": "22:00",
+        "mode": "departAt"
+      }
+    }
+  ]
+}

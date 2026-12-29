@@ -1,0 +1,15 @@
+# Build context should stay small and must never include local caches or secrets.
+.git
+.gitignore
+.cache
+.data
+.dockerignore
+.nuxt
+.output
+dist
+node_modules
+docker
+docs
+*.log
+.env
+.env.*
